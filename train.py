@@ -2,18 +2,18 @@ import pandas as pd
 import json
 
 def train_model(data):
-    theta0 = 0.0 #need to change these
+    theta0 = 0.0
     theta1 = 0.0
     
     #Normalization (for the gradient descent calculations)
-    # Get the min and max of your mileage column
+    # Get the min and max of the mileage column
     km_min = data['km'].min()
     km_max = data['km'].max()
 
     # Create the scaled columns
     data['km_scaled'] = (data['km'] - km_min) / (km_max - km_min)
     
-    learning_rate = 0.5 # This is a good starting point IF you normalize
+    learning_rate = 0.7
     m = len(data)
 
     for epoch in range(1000):
@@ -44,8 +44,8 @@ def train_model(data):
         # 5. SIMULTANEOUS UPDATE
         # Subtract the gradients from the current thetas
         #We subtract the temporary values because we want to move downhill toward the minimum error.
-        # If the gradient ($tmp\theta$) is positive, it means your prediction is too high; subtracting it lowers the value.
-        # If the gradient ($tmp\theta$) is negative, it means your prediction is too low; subtracting a negative number (which adds it) raises the value
+        # If the gradient tmp_theta is positive, it means the prediction is too high; subtracting it lowers the value.
+        # If the gradient tmp_theta is negative, it means the prediction is too low; subtracting a negative number (which adds it) raises the value
         theta0 -= tmp_theta0
         theta1 -= tmp_theta1
         if epoch % 100 == 0: # Print every 100 epochs

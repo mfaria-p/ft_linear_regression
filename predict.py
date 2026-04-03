@@ -38,7 +38,7 @@ if __name__ == "__main__":
             km_min = 0 # These won't be used if thetas are 0
             km_max = 1
     
-        predict_price(mileage, theta0, theta1, km_min, km_max)  # You can replace these with actual trained values
+        predict_price(mileage, theta0, theta1, km_min, km_max)  
         
     except ValueError:
         print("Error: Please enter a valid numerical value for mileage.")
