@@ -1,4 +1,5 @@
 import pandas as pd
+import json
 
 def train_model(data):
     theta0 = 0.0 #need to change these
@@ -12,7 +13,7 @@ def train_model(data):
     # Create the scaled columns
     data['km_scaled'] = (data['km'] - km_min) / (km_max - km_min)
     
-    learning_rate = 0.1 # This is a good starting point IF you normalize
+    learning_rate = 0.5 # This is a good starting point IF you normalize
     m = len(data)
 
     for epoch in range(1000):
@@ -51,8 +52,17 @@ def train_model(data):
             print(f"Epoch {epoch}: theta0: {theta0}, theta1: {theta1}")
 
     print(f"Training complete! theta0: {theta0}, theta1: {theta1}")
-    
-    #need to save here the trained thetas to a file so that we can use them in the predict.py script
+
+
+    weights = {
+        "theta0": float(theta0),
+        "theta1": float(theta1),
+        "km_min": float(km_min),
+        "km_max": float(km_max)
+    }
+
+    with open("model_weights.json", "w") as f:
+        json.dump(weights, f)
     
     
 
