@@ -2,6 +2,8 @@
 
 A linear regression implementation from scratch that predicts car prices based on mileage using gradient descent optimization.
 
+> **Part of the 42 School Advanced Core Curriculum**
+
 ## Project Overview
 
 This project implements **univariate linear regression**: a machine learning algorithm that finds the best-fitting straight line through a dataset. In this case, we predict car prices based on their mileage (km).
@@ -86,7 +88,7 @@ We use **R² (R-squared)** to measure model quality:
 
 - **train.py**: Trains the model using gradient descent and saves weights to `model_weights.json`
 - **predict.py**: Loads trained weights and makes price predictions for new mileage values
-- **visualize.py**: Plots the data and regression line, calculates and displays R²
+- **visualize_results.py**: Plots the data and regression line, calculates and displays R²
 - **data_analysis.ipynb**: Jupyter notebook with interactive exploration and visualization
 - **data.csv**: Training dataset (mileage and price pairs)
 - **model_weights.json**: Saved trained parameters (θ₀, θ₁, min/max values)
@@ -118,6 +120,6 @@ python predict.py
 
 ### Visualize results:
 ```bash
-python visualize.py
+python visualize_results.py
 ```
 Shows the regression line fit and calculates R² score.
